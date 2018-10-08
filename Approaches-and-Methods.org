@@ -1,5 +1,5 @@
-* **3.Approaches and Methods**
-    Part1* 
+* 3.Approaches and Methods
+    ** Part1 
 In this part we use the Irish data set. The first approach was to load the data through the seaborn library. Once the data was loaded, we deployed seaborn library pairplot() method to plot different features of irish data set.
 On the classification part, we used Gaussian Naive Bayes.First approach was to split irish data set into training and test set on a 80:20 percentage respectively.Secondly we fit the training set and did  a prediction on the test set.
 #+BEGIN_EXAMPLE
@@ -23,7 +23,7 @@ expected_outcomes = ytest
 prediction = gnb.predict(xtest)
 print("Accuracy: ", metrics.accuracy_score(expected_outcomes, prediction))
 #+END_EXAMPLE
-  **Part2**
+  ** Part2
 In part two we used irish data set. First was to load the data and split into test and training set.This part involves implementation of various kernels of support vector machine.We first applied the polynomial kernel with a degree of 4,fitted the training data and printed out accuracy of the test set.On the second part we used rbf kernel with different values of C and gamma.We noted that :Poly Kernel has an accuracy of 96.67% ,RBF kernel has 95.0% accuracy while rbf kernel with change in C and gamma gave a least accuracy of 91.67%. So the polynomial Kernel gives the best fit and better accuracy.``
 #+BEGIN_EXAMPLE
 from sklearn.model_selection import train_test_split
@@ -47,7 +47,7 @@ Poly Kernel has an accuracy of 96.67% ,RBF kernel has 95.0% accuracy while rbf k
 gave a least accuracy of 91.67%. So the polynomial Kernel gives the best fit and better accuracy.
 """
 #+END_EXAMPLE
-**Part3**
+** Part3
 Part 3 of this lab focused on natural language processing. The task involved tokenization, lemmatization and creating bigrams and bigrams frequency. We used harry potter text as a text file.Fist step was to read the file,formatted text by removing non-English words and words with characters less than 3.Then we created tokens of words and tokens of sentences.Then we did lemmatization on every word in tokens of words.The we used the nltk bigram methods to find the bigrams of tokens.Next we used the frequency distribution library to output the top five most frequent bigrams.
 The last approach was to find the sentences with most frequent bigrams. First, we created tokens of sentences,an array to hold sentences with top five bigrams. Then we used a range iterator to find a sentence in token of sentences that have most frequent bigrams and appended it to the array.
  code:
@@ -103,7 +103,7 @@ for i in range(5):
     # my_sentence=[sent for sent in sent_text if bg1[i][0] and bg1[i][1] in word_tokenize(sent)]
 print(*summary)
 #+END_EXAMPLE
-**Part4**
+** Part3
 Part 4 of this lab was to make a justification report based on Kmeans classification accuracy. In this part we used the Kmeans algorithmn in the sklearn library to cluster data based on different values of K.In this part we used two values of K and we noted down the report based on the distance between points and centroid.we use K=2 and K=4 and we noted that there is more accuracy when K is greater.
 code:
 #+BEGIN_EXAMPLE
