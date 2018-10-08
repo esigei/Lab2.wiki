@@ -3,50 +3,50 @@
 In this part we use the Irish data set. The first approach was to load the data through the seaborn library. Once the data was loaded, we deployed seaborn library pairplot() method to plot different features of irish data set.
 On the classification part, we used Gaussian Naive Bayes.First approach was to split irish data set into training and test set on a 80:20 percentage respectively.Secondly we fit the training set and did  a prediction on the test set.
   Code:
-`import seaborn as sns`
-`import matplotlib.pyplot as plt`
-`from sklearn.model_selection import train_test_split`
-`from sklearn import metrics`
-`from sklearn.naive_bayes import GaussianNB`
-`import imp`
-`# Load iris data`
-`iris = sns.load_dataset("iris")`
-`#part a`
-`sns.pairplot(iris, hue="species", height=2.5)`
-`plt.show()`
-`#part b`
-`# splitting data into training and test set with  test size of 20 percent`
-`xtrain,xtest, ytrain, ytest=train_test_split(iris.data, iris.target, test_size=0.2, random_state=0)`
-`gnb=GaussianNB()# creating an instance of Naive Bayes`
-`gnb.fit(xtrain, ytrain)`
-`expected_outcomes = ytest`
-`prediction = gnb.predict(xtest)`
-`print("Accuracy: ", metrics.accuracy_score(expected_outcomes, prediction))`
-  **Part2**
-In part two we used irish data set. First was to load the data and split into test and training set.This part involves implementation of various kernels of support vector machine.We first applied the polynomial kernel with a degree of 4,fitted the training data and printed out accuracy of the test set.On the second part we used rbf kernel with different values of C and gamma.We noted that :Poly Kernel has an accuracy of 96.67% ,RBF kernel has 95.0% accuracy while rbf kernel with change in C and gamma 
-gave a least accuracy of 91.67%. So the polynomial Kernel gives the best fit and better accuracy.
-  code:
+```import seaborn as sns```
+```import matplotlib.pyplot as plt```
+```from sklearn.model_selection import train_test_split```
+```from sklearn import metrics```
+```from sklearn.naive_bayes import GaussianNB```
+```import imp```
+```# Load iris data```
+```iris = sns.load_dataset("iris")```
+```#part a```
+```sns.pairplot(iris, hue="species", height=2.5)```
+```plt.show()```
+```#part b```
+```# splitting data into training and test set with  test size of 20 percent```
+```xtrain,xtest, ytrain, ytest=train_test_split(iris.data, iris.target, test_size=0.2, random_state=0)```
+```gnb=GaussianNB()# creating an instance of Naive Bayes```
+```gnb.fit(xtrain, ytrain)```
+```expected_outcomes = ytest```
+```prediction = gnb.predict(xtest)```
+```print("Accuracy: ", metrics.accuracy_score(expected_outcomes, prediction))```
+  ``**Part2**``
+``In part two we used irish data set. First was to load the data and split into test and training set.This part involves implementation of various kernels of support vector machine.We first applied the polynomial kernel with a degree of 4,fitted the training data and printed out accuracy of the test set.On the second part we used rbf kernel with different values of C and gamma.We noted that :Poly Kernel has an accuracy of 96.67% ,RBF kernel has 95.0% accuracy while rbf kernel with change in C and gamma ``
+``gave a least accuracy of 91.67%. So the polynomial Kernel gives the best fit and better accuracy.``
+  ``code:``
 
-`from sklearn.model_selection import train_test_split`
-`from sklearn import datasets`
-`from sklearn import svm`
-`iris=datasets.load_iris()`
-`xtrain,xtest,ytrain,ytest=train_test_split(iris.data,iris.target,test_size=0.4,random_state=0)`
-`#part a`
-`my_classification=svm.SVC(kernel='poly',degree=4).fit(xtrain,ytrain)`
-`print("Poly Accuracy: ",my_classification.score(xtest,ytest))`
-`#partb`
-`myrbf=svm.SVC(kernel='rbf',C=1).fit(xtrain,ytrain)`
-`print('RBF Accuracy:',myrbf.score(xtest,ytest))`
-`#part C`
-`change=svm.SVC(kernel='rbf',C=0.8,gamma='auto').fit(xtrain,ytrain)`
-`print('changes: ', change.score(xtest,ytest))`
+```from sklearn.model_selection import train_test_split```
+```from sklearn import datasets```
+```from sklearn import svm```
+```iris=datasets.load_iris()```
+```xtrain,xtest,ytrain,ytest=train_test_split(iris.data,iris.target,test_size=0.4,random_state=0)```
+```#part a```
+```my_classification=svm.SVC(kernel='poly',degree=4).fit(xtrain,ytrain)```
+```print("Poly Accuracy: ",my_classification.score(xtest,ytest))```
+```#partb```
+```myrbf=svm.SVC(kernel='rbf',C=1).fit(xtrain,ytrain)```
+```print('RBF Accuracy:',myrbf.score(xtest,ytest))```
+```#part C```
+```change=svm.SVC(kernel='rbf',C=0.8,gamma='auto').fit(xtrain,ytrain)```
+```print('changes: ', change.score(xtest,ytest))```
 
-`#part D`
-`"""`
-`Poly Kernel has an accuracy of 96.67% ,RBF kernel has 95.0% accuracy while rbf kernel with change in C and gamma `
-`gave a least accuracy of 91.67%. So the polynomial Kernel gives the best fit and better accuracy.`
-`"""`
+```#part D```
+```"""```
+```Poly Kernel has an accuracy of 96.67% ,RBF kernel has 95.0% accuracy while rbf kernel with change in C and gamma ```
+```gave a least accuracy of 91.67%. So the polynomial Kernel gives the best fit and better accuracy.```
+```"""```
 **Part3**
 Part 3 of this lab focused on natural language processing. The task involved tokenization, lemmatization and creating bigrams and bigrams frequency. We used harry potter text as a text file.Fist step was to read the file,formatted text by removing non-English words and words with characters less than 3.Then we created tokens of words and tokens of sentences.Then we did lemmatization on every word in tokens of words.The we used the nltk bigram methods to find the bigrams of tokens.Next we used the frequency distribution library to output the top five most frequent bigrams.
 The last approach was to find the sentences with most frequent bigrams. First, we created tokens of sentences,an array to hold sentences with top five bigrams. Then we used a range iterator to find a sentence in token of sentences that have most frequent bigrams and appended it to the array.
