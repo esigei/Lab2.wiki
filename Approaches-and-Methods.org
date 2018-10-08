@@ -2,7 +2,7 @@
     Part1* 
 In this part we use the Irish data set. The first approach was to load the data through the seaborn library. Once the data was loaded, we deployed seaborn library pairplot() method to plot different features of irish data set.
 On the classification part, we used Gaussian Naive Bayes.First approach was to split irish data set into training and test set on a 80:20 percentage respectively.Secondly we fit the training set and did  a prediction on the test set.
-#+
+#+BEGIN_EXAMPLE
 import seaborn as sns
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
@@ -14,7 +14,7 @@ iris = sns.load_dataset("iris")
 #part a
 sns.pairplot(iris, hue="species", height=2.5)
 plt.show()
-#+
+#+END_EXAMPLE
 #part b
 # splitting data into training and test set with  test size of 20 percent
 xtrain,xtest, ytrain, ytest=train_test_split(iris.data, iris.target, test_size=0.2, random_state=0)
